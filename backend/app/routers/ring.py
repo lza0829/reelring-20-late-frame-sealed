@@ -2,7 +2,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 from app.db import db
 from app.services.common import row_dict
-from app.services.ring import ring_face
+from app.services.ring import ring_face, list_late_events
 
 router = APIRouter(tags=["环面"])
 
@@ -35,3 +35,9 @@ def index_lines():
                ORDER BY i.id DESC"""
         ).fetchall()
         return [row_dict(r) for r in rows]
+
+
+@router.get("/迟到账本")
+def late_ledger(camera_id: int | None = None):
+    with db() as conn:
+        return list_late_events(conn, camera_id)

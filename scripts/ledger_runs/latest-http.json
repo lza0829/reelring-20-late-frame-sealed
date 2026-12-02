@@ -1,0 +1,70 @@
+{
+  "task": "reelring-20-late-frame-sealed",
+  "mode": "http",
+  "policy": "拆开重开(REOPEN)",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "group": "HTTP",
+      "name": "服务与机位列表可达",
+      "ok": true,
+      "detail": "status=200 cameras=['前挡', '后挡']"
+    },
+    {
+      "group": "HTTP",
+      "name": "走查起点：前挡序号1 已封口/4帧/已提交",
+      "ok": true,
+      "detail": "seq1={'frames': 4, 'state': '已封口', 'index_state': '已提交'} 片段行数=2"
+    },
+    {
+      "group": "HTTP",
+      "name": "片段册点序号→采集带序号送帧：拆开重开（5帧/写入中/未提交）",
+      "ok": true,
+      "detail": "status=200 resp={'seq': 1, 'frames': 5, 'state': '写入中', 'index_state': '未提交'}"
+    },
+    {
+      "group": "HTTP",
+      "name": "环面槽0 不再画已封口（写入中/未提交，无封印记）",
+      "ok": true,
+      "detail": "slot0={'slot_no': 0, 'state': '写入中', 'seq': 1, 'frames': 5, 'index_state': '未提交', 'segment_id': 1}"
+    },
+    {
+      "group": "HTTP",
+      "name": "索引行状态回到未提交且文件状态为写入中",
+      "ok": true,
+      "detail": "idx1={'state': '未提交', 'seg_state': '写入中', 'frames': 5}"
+    },
+    {
+      "group": "HTTP",
+      "name": "不存在序号两边拒绝（404）且片段册行数不变、不新开段",
+      "ok": true,
+      "detail": "post_status=404 行数 2->2"
+    },
+    {
+      "group": "HTTP",
+      "name": "后挡拿前挡序号送帧被拒（404），前挡 seq1 帧数保持 5 不变",
+      "ok": true,
+      "detail": "rear_post=404 get_segments=200 front_seq1=(5, '写入中')"
+    },
+    {
+      "group": "HTTP",
+      "name": "对已覆盖的序号再送也拒绝（409），覆盖段状态不动",
+      "ok": true,
+      "detail": "post_status=409 get_segments=200 后挡seq1=('已覆盖', '作废')"
+    },
+    {
+      "group": "HTTP",
+      "name": "不带序号按门槛连送仍会封口并提交索引",
+      "ok": true,
+      "detail": "最后一次封口=(1, 6, '已提交')；已提交索引行数=5"
+    },
+    {
+      "group": "HTTP",
+      "name": "/api/迟到账本 可查且含拆开重开记录",
+      "ok": true,
+      "detail": "status=200 记录数=1"
+    }
+  ]
+}

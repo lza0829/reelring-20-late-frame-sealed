@@ -70,5 +70,18 @@ def init_schema(conn: sqlite3.Connection) -> None:
           frames_per_seg INTEGER NOT NULL,
           full_policy TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS late_events (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          camera_id INTEGER NOT NULL,
+          segment_id INTEGER,
+          seq INTEGER NOT NULL,
+          verdict TEXT NOT NULL,
+          reason TEXT NOT NULL,
+          frames_before INTEGER,
+          frames_after INTEGER,
+          index_before TEXT,
+          index_after TEXT,
+          created_at TEXT NOT NULL
+        );
         """
     )

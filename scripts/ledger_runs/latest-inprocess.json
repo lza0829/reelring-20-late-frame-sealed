@@ -1,0 +1,118 @@
+{
+  "task": "reelring-20-late-frame-sealed",
+  "mode": "inprocess",
+  "policy": "拆开重开(REOPEN)",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "results": [
+    {
+      "group": "对拍",
+      "name": "E1 规范迟到帧受理为拆开重开",
+      "ok": true,
+      "detail": "http=200 frames=5"
+    },
+    {
+      "group": "对拍",
+      "name": "E1 后真实库状态与参考账本逐步一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "对拍",
+      "name": "E2 虚号双方都拒绝",
+      "ok": true,
+      "detail": "real=404 ref=404"
+    },
+    {
+      "group": "对拍",
+      "name": "E3 后挡用前挡序号双方都拒绝",
+      "ok": true,
+      "detail": "real=404 ref=404"
+    },
+    {
+      "group": "对拍",
+      "name": "E2/E3 拒绝后账本快照仍一致（无新增段/索引/事件）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "对拍",
+      "name": "同一帧两种处理的封口状态/帧数/索引必须相反",
+      "ok": true,
+      "detail": "拆开=('写入中', 5, '未提交') vs 拒绝=('已封口', 4, '已提交')"
+    },
+    {
+      "group": "对拍",
+      "name": "变异牙齿：未修基线多开 seq3 段时对拍必须报警失败",
+      "ok": true,
+      "detail": "抓到额外段 seq3=True，差异条数=2"
+    },
+    {
+      "group": "虚号",
+      "name": "不存在序号返回 404 且册上段行数不变",
+      "ok": true,
+      "detail": "status=404 seg 2->2 idx 2->2"
+    },
+    {
+      "group": "已覆盖",
+      "name": "覆盖流程确实把 seq1 置为已覆盖/作废",
+      "ok": true,
+      "detail": "seq1={'state': '已覆盖', 'index_state': '作废', 'frames': 4} 总段数=7"
+    },
+    {
+      "group": "已覆盖",
+      "name": "对已覆盖序号再送迟到帧被 409 拒绝且状态不动",
+      "ok": true,
+      "detail": "status=409 after={'state': '已覆盖', 'index_state': '作废', 'frames': 4} 账本事件=0"
+    },
+    {
+      "group": "后挡",
+      "name": "后挡用前挡序号送帧被拒（404 虚号）",
+      "ok": true,
+      "detail": "status=404"
+    },
+    {
+      "group": "后挡",
+      "name": "前挡这段帧数/状态/索引原样保全",
+      "ok": true,
+      "detail": "before=(4, '已封口', '已提交') after=(4, '已封口', '已提交')"
+    },
+    {
+      "group": "后挡",
+      "name": "后挡没有因此新开段，册总行数仍为 2",
+      "ok": true,
+      "detail": "后挡段数=0 总行数=2"
+    },
+    {
+      "group": "回退",
+      "name": "半截失败后帧数/段状态/索引/账本全部回到送出之前",
+      "ok": true,
+      "detail": "err=掐断：帧 UPDATE 已完成，索引 UPDATE 尚未执行 seg={'frames': 4, 'state': '已封口', 'index_state': '已提交', 'sealed_at': '2026-12-01T01:04:00Z'} idx=已提交 events=0"
+    },
+    {
+      "group": "平路封口",
+      "name": "不带序号连送 4 帧：新段 seq3 恰在门槛 4 封口并提交索引",
+      "ok": true,
+      "detail": "四次结果=[(3, 1, '写入中', '未提交'), (3, 2, '写入中', '未提交'), (3, 3, '写入中', '未提交'), (3, 4, '已封口', '已提交')]"
+    },
+    {
+      "group": "重新封口",
+      "name": "拆开后继续送帧：同一 seq1 重新封口并提交索引，未另开段",
+      "ok": true,
+      "detail": "push=(1, 6, '已封口', '已提交') db={'frames': 6, 'state': '已封口', 'index_state': '已提交'} idx=已提交 段数=2"
+    },
+    {
+      "group": "持久化",
+      "name": "再次 up（重开库 + 幂等 seed）后这段帧数/索引/账本还在",
+      "ok": true,
+      "detail": "seg={'frames': 5, 'state': '写入中', 'index_state': '未提交'} idx=未提交 event={'verdict': '拆开重开', 'frames_after': 5, 'index_after': '未提交'} db=/tmp/rr-ledger-n82cmghg.db"
+    },
+    {
+      "group": "视图对拍",
+      "name": "片段册/索引/环面/卡面对拆开后的 seq1 全部一致",
+      "ok": true,
+      "detail": "环面槽0={'seq': 1, 'frames': 5, 'state': '写入中', 'index_state': '未提交'}；索引行=未提交/写入中；卡面 封口=1 在写=1"
+    }
+  ]
+}

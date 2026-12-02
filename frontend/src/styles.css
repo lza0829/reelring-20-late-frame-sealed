@@ -192,3 +192,74 @@ th { color: var(--muted); font-weight: 700; }
 @media (max-width: 760px) {
   .dial-wrap { grid-template-columns: 1fr; }
 }
+
+/* —— 迟到帧（reelring-20）—— */
+.rule-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-left: 4px solid var(--magenta);
+  border-radius: 4px;
+  padding: 0.55rem 0.7rem;
+  margin: 0 0 0.8rem;
+}
+.seq-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.seq-mark input { width: 9.5rem; }
+.last-push {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 4px;
+  padding: 0.5rem 0.7rem;
+  margin: 0.2rem 0 0.9rem;
+}
+.last-push p { margin: 0.25rem 0; }
+.late-verdict { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.ledger-title { margin: 1.1rem 0 0.5rem; font-size: 1.02rem; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.ledger-reason {
+  color: var(--muted);
+  font-size: 0.8rem;
+  max-width: 26rem;
+  line-height: 1.45;
+}
+.tag-拆开重开 { background: var(--magenta); color: #fff; }
+.slot-chip.chip-已封口 {
+  background: var(--lime);
+  border-color: #9db82f;
+  box-shadow: 0 0 0 2px rgba(214, 242, 90, 0.45);
+}
+.slot-chip.chip-写入中 {
+  background: #fff;
+  border: 1px dashed var(--magenta);
+  color: var(--magenta-deep);
+}
+.slot-chip.chip-已覆盖 {
+  background: transparent;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.slot-chip.chip-空洞 {
+  background: #1c1916;
+  color: var(--lime);
+  border-color: #1c1916;
+}
+.slot-chip.chip-空 { background: #efeae2; color: var(--muted); }
+.seal-mark {
+  display: inline-block;
+  margin-left: 2px;
+  font-size: 0.62rem;
+  background: var(--magenta-deep);
+  color: #fff;
+  border-radius: 2px;
+  padding: 0 3px;
+  vertical-align: middle;
+}

@@ -41,8 +41,14 @@ export default function RingFace() {
               const x = 130 + Math.cos(ang) * 108;
               const y = 130 + Math.sin(ang) * 108;
               return (
-                <div key={s.slot_no} className="slot-chip" style={{ left: x, top: y }}>
+                <div
+                  key={s.slot_no}
+                  className={`slot-chip chip-${s.state}${s.index_state === "未提交" ? " chip-uncommitted" : ""}`}
+                  style={{ left: x, top: y }}
+                  title={`槽 ${s.slot_no} · 序号 ${s.seq ?? "—"} · ${s.state} · 索引 ${s.index_state ?? "—"} · ${s.frames} 帧`}
+                >
                   {s.slot_no} {s.state}
+                  {s.state === "已封口" && s.index_state === "已提交" && <span className="seal-mark">封</span>}
                 </div>
               );
             })}
